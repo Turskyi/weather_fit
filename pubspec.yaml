@@ -22,7 +22,7 @@ environment:
   sdk: '>=3.9.2 <4.0.0'
 
 dependencies:
-  bloc: ^9.2.1
+  bloc: ^9.2.2
   collection: ^1.19.1
   dio: ^5.11.1
 
@@ -31,11 +31,11 @@ dependencies:
   feedback: ^3.2.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.1
+  flutter_bloc: ^9.1.2
   flutter_email_sender: ^11.2.0
   flutter_localizations:
     sdk: flutter
-  flutter_svg: ^2.3.2
+  flutter_svg: ^2.5.1
   flutter_translate:
     git:
       url: https://github.com/Javernaver/flutter_translate.git
@@ -46,11 +46,11 @@ dependencies:
   geolocator: ^14.1.2
   home_widget: ^0.10.0
   http: ^1.6.0
-  hydrated_bloc: ^11.0.0
+  hydrated_bloc: ^11.0.1
   in_app_update: ^5.0.0
   intl: ^0.20.3
   json_annotation: ^4.12.0
-  location: ^10.1.0
+  location: ^10.2.0
   meta: ^1.19.0
   nested: ^1.0.0
   nominatim_api:
@@ -70,7 +70,7 @@ dependencies:
   workmanager: ^0.10.10
 
 dev_dependencies:
-  bloc_test: ^10.0.0
+  bloc_test: ^10.0.1
   build_runner: any
 
   envied_generator: ^1.3.10
