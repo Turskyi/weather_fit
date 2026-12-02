@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_fit/res/widgets/wear_position_indicator.dart';
 
 class WearDialog extends StatefulWidget {

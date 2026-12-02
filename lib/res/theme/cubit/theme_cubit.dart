@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_fit/entities/models/weather/weather.dart';
 import 'package:weather_fit/res/extensions/color_extensions.dart';
 import 'package:weather_repository/weather_repository.dart';

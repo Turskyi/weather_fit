@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_fit/res/widgets/wear_position_indicator.dart';
 
 class WearLocationNotFoundDialog extends StatefulWidget {

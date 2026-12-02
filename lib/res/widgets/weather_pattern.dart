@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_repository/weather_repository.dart';
 
 class WeatherPattern extends StatelessWidget {

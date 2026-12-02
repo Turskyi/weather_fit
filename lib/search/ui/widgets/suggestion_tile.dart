@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_fit/entities/models/quick_city_suggestion.dart';
 
 /// Individual suggestion tile with hover effects.

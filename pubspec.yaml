@@ -24,6 +24,7 @@ environment:
 dependencies:
   bloc: ^9.2.2
   collection: ^1.19.1
+  cupertino_ui: any
   dio: ^5.11.1
 
   envied: ^1.3.10
@@ -51,6 +52,7 @@ dependencies:
   intl: ^0.20.3
   json_annotation: ^4.12.0
   location: ^10.2.0
+  material_ui: any
   meta: ^1.19.0
   nested: ^1.0.0
   nominatim_api:
@@ -68,7 +70,6 @@ dependencies:
   weather_repository:
     path: packages/weather_repository
   workmanager: ^0.10.10
-
 dev_dependencies:
   bloc_test: ^10.0.1
   build_runner: any

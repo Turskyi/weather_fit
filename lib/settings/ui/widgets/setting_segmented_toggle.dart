@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_fit/extensions/build_context_extensions.dart';
 
 class SettingSegmentedToggle extends StatelessWidget {

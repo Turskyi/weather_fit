@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_fit/about/about_page.dart';
 import 'package:weather_fit/error/unable_to_connect.dart';
 import 'package:weather_fit/privacy_policy/privacy_policy_android_page.dart';

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_fit/data/data_sources/local/local_data_source.dart';
 import 'package:weather_fit/entities/models/search/saved_plan.dart';
 import 'package:weather_fit/search/ui/widgets/plan_suggestions.dart';

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LocalWebCorsError extends StatelessWidget {
   const LocalWebCorsError({super.key});

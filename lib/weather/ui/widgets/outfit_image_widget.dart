@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:weather_fit/entities/enums/outfit_image_source.dart';
 import 'package:weather_fit/entities/models/outfit/outfit_image.dart';

@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A custom scroll indicator for Wear OS that displays a curved line (arc)
 /// along the edge of a circular screen, satisfying the "PositionIndicator"

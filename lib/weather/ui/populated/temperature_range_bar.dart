@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A horizontal temperature range bar that visualizes a daily temperature
 /// range relative to the overall forecast period (e.g., a 5-day forecast).
