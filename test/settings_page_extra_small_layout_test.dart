@@ -29,6 +29,7 @@ void main() {
 
     final SettingsState settingsState = const SettingsInitial(
       language: Language.en,
+      appVersion: '1.0.0 (1)',
     );
     final WeatherState weatherState = WeatherInitial(
       locale: 'en',
@@ -81,5 +82,36 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byIcon(Icons.push_pin_outlined), findsNothing);
+  });
+
+  testWidgets('renders app version', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MultiBlocProvider(
+        providers: <BlocProvider<dynamic>>[
+          BlocProvider<SettingsBloc>.value(value: settingsBloc),
+          BlocProvider<WeatherBloc>.value(value: weatherBloc),
+        ],
+        child: prepareWidgetForTesting(
+          SettingsPageExtraSmallLayout(
+            rebuildSettingsWhen: (_, _) => true,
+            onLanguageChanged: (_) {},
+            rebuildUnitsWhen: (_, _) => false,
+            onUnitsChanged: (_) {},
+            onAboutTap: () {},
+            onPrivacyTap: () {},
+            onFeedbackTap: () {},
+            onSupportTap: () {},
+            onPinWidgetTap: () {},
+            onUpdateFrequencyChanged: (_) {},
+            onSearchPressed: () {},
+          ),
+          localizationDelegate,
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('${translate('app_version')}: 1.0.0 (1)'), findsOneWidget);
   });
 }

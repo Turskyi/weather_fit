@@ -110,7 +110,8 @@ class _SettingsPageState extends State<SettingsPage> {
             current.debugWeatherProviderOpenWeatherMap ||
         previous.debugForceNight != current.debugForceNight ||
         previous.isWeatherBackgroundEnabled !=
-            current.isWeatherBackgroundEnabled;
+            current.isWeatherBackgroundEnabled ||
+        previous.appVersion != current.appVersion;
   }
 
   void _changeLanguage(Language language) {

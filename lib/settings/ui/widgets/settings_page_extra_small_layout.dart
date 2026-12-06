@@ -175,6 +175,26 @@ class _SettingsPageExtraSmallLayoutState
                   );
                 },
               ),
+              const SizedBox(height: 8),
+
+              // App version.
+              BlocBuilder<SettingsBloc, SettingsState>(
+                buildWhen: widget.rebuildSettingsWhen,
+                builder: (BuildContext context, SettingsState state) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4.0),
+                    child: Center(
+                      child: Text(
+                        '${translate('app_version')}: ${state.appVersion}',
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodySmall?.copyWith(color: Colors.white70),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),
