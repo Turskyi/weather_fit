@@ -70,19 +70,45 @@ class HomeWidgetServiceImpl implements HomeWidgetService {
     String? androidName,
     String? iOSName,
     String? qualifiedAndroidName,
-  }) {
+  }) async {
     if (_isWidgetUnsupported) {
-      return Future<bool>.value(false);
+      return false;
     } else if (Platform.isMacOS) {
       debugPrint('HomeWidgetService updateWidget: macOS channel call.');
       return _widgetChannel.invokeMethod<bool>(constants.kUpdateWidgetMethod);
     } else {
-      return HomeWidget.updateWidget(
-        name: name,
-        iOSName: iOSName,
-        androidName: androidName,
-        qualifiedAndroidName: qualifiedAndroidName,
-      );
+      bool? result;
+      if (!type.isWearDevice) {
+        try {
+          result = await HomeWidget.updateWidget(
+            name: name,
+            iOSName: iOSName,
+            androidName: androidName,
+            qualifiedAndroidName: qualifiedAndroidName,
+          );
+        } catch (e) {
+          debugPrint('HomeWidget.updateWidget error: $e');
+        }
+      }
+
+      if (kIsWeb) {
+        // Web does not support native widgets or tiles.
+      } else if (Platform.isAndroid) {
+        try {
+          const MethodChannel deviceChannel = MethodChannel(
+            constants.kDeviceMethodChannel,
+          );
+          await deviceChannel.invokeMethod<void>(constants.kUpdateTileMethod);
+          debugPrint(
+            'HomeWidgetService updateWidget: tile updated via device channel.',
+          );
+        } catch (e) {
+          debugPrint('HomeWidgetService updateWidget error updating tile: $e');
+        }
+      } else {
+        // Other platforms do not require tile channel call.
+      }
+      return result ?? true;
     }
   }
 

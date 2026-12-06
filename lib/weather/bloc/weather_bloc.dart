@@ -175,6 +175,10 @@ class WeatherBloc extends HydratedBloc<WeatherEvent, WeatherState> {
               isFavourite: isFavourite,
             ),
           );
+
+          if (_shouldUpdateHomeWidget(event.origin)) {
+            add(UpdateWeatherOnHomeWidgetEvent(event.origin));
+          }
         } catch (e) {
           debugPrint('Error loading cached weather bundle: $e');
         }
@@ -636,6 +640,11 @@ class WeatherBloc extends HydratedBloc<WeatherEvent, WeatherState> {
           isFavourite: isFavourite,
         ),
       );
+
+      final WeatherFetchOrigin eventOrigin = event.origin;
+      if (_shouldUpdateHomeWidget(eventOrigin)) {
+        add(UpdateWeatherOnHomeWidgetEvent(eventOrigin));
+      }
     } on Exception catch (exception) {
       debugPrint(
         'WeatherBloc _onOutfitRecommendationRequested Exception: $exception.',
@@ -674,6 +683,13 @@ class WeatherBloc extends HydratedBloc<WeatherEvent, WeatherState> {
             date: state.date,
           ),
         );
+        if (_shouldUpdateHomeWidget(WeatherFetchOrigin.defaultDevice)) {
+          add(
+            const UpdateWeatherOnHomeWidgetEvent(
+              WeatherFetchOrigin.defaultDevice,
+            ),
+          );
+        }
       } else if (state is WeatherInitial) {
         emit(
           (state as WeatherInitial).copyWith(
