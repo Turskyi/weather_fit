@@ -611,8 +611,17 @@ more expression and flexibility.
 <img src="screenshots/Screenshot_privacy_20250307.png" width="400"  alt="screenshot">
 <!--suppress CheckImageSize -->
 <img src="screenshots/Screenshot_tablet_profile_search_20250307.png" width="400"  alt="screenshot">
+
+• iOS Screenshots:
+
 <!--suppress CheckImageSize -->
-<img src="screenshots/Weather_by_location.png" width="400"  alt="screenshot">
+<img src="screenshots/ios/ios_home_screen.png" width="400"  alt="iOS Home Screen">
+<!--suppress CheckImageSize -->
+<img src="screenshots/ios/ios_outfit_recommendation.png" width="400"  alt="iOS Outfit Recommendation">
+<!--suppress CheckImageSize -->
+<img src="screenshots/ios/ios_search_screen.png" width="400"  alt="iOS Search Screen">
+<!--suppress CheckImageSize -->
+<img src="screenshots/ios/ios_weather_details.png" width="400"  alt="iOS Weather Details">
 
 ## Download
 
