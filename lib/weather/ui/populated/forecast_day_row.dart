@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_fit/entities/enums/temperature_units.dart';
 import 'package:weather_fit/res/extensions/double_extension.dart';
 import 'package:weather_fit/weather/ui/populated/temperature_range_bar.dart';

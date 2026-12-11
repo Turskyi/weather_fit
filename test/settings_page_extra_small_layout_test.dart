@@ -1,8 +1,8 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_translate/flutter_translate.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:weather_fit/settings/bloc/settings_bloc.dart';
 import 'package:weather_fit/settings/ui/widgets/settings_page_extra_small_layout.dart';
@@ -29,6 +29,7 @@ void main() {
 
     final SettingsState settingsState = const SettingsInitial(
       language: Language.en,
+      appVersion: '1.0.0 (1)',
     );
     final WeatherState weatherState = WeatherInitial(
       locale: 'en',
@@ -63,8 +64,6 @@ void main() {
           SettingsPageExtraSmallLayout(
             rebuildSettingsWhen: (_, _) => false,
             onLanguageChanged: (_) {},
-            onDayStartHourChanged: (_) {},
-            onNightStartHourChanged: (_) {},
             rebuildUnitsWhen: (_, _) => false,
             onUnitsChanged: (_) {},
             onAboutTap: () {},
@@ -83,5 +82,36 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byIcon(Icons.push_pin_outlined), findsNothing);
+  });
+
+  testWidgets('renders app version', (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MultiBlocProvider(
+        providers: <BlocProvider<dynamic>>[
+          BlocProvider<SettingsBloc>.value(value: settingsBloc),
+          BlocProvider<WeatherBloc>.value(value: weatherBloc),
+        ],
+        child: prepareWidgetForTesting(
+          SettingsPageExtraSmallLayout(
+            rebuildSettingsWhen: (_, _) => true,
+            onLanguageChanged: (_) {},
+            rebuildUnitsWhen: (_, _) => false,
+            onUnitsChanged: (_) {},
+            onAboutTap: () {},
+            onPrivacyTap: () {},
+            onFeedbackTap: () {},
+            onSupportTap: () {},
+            onPinWidgetTap: () {},
+            onUpdateFrequencyChanged: (_) {},
+            onSearchPressed: () {},
+          ),
+          localizationDelegate,
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('${translate('app_version')}: 1.0.0 (1)'), findsOneWidget);
   });
 }

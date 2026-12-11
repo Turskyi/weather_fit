@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_fit/entities/models/search/saved_plan.dart';
 
 class PlanSuggestionTile extends StatefulWidget {

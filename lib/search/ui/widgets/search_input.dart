@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_fit/search/ui/widgets/web_search_suggestions.dart';
 
 class SearchInput extends StatelessWidget {

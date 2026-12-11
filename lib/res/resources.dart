@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_fit/res/values/app_durations.dart';
 import 'package:weather_fit/res/values/dimens.dart';
 

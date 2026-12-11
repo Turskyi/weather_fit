@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:intl/date_symbol_data_local.dart' as local;
+import 'package:material_ui/material_ui.dart';
 import 'package:nominatim_api/nominatim_api.dart';
 import 'package:open_meteo_api/open_meteo_api.dart';
 import 'package:path_provider/path_provider.dart';
@@ -16,6 +16,7 @@ import 'package:weather_fit/data/data_sources/remote/remote_data_source.dart';
 import 'package:weather_fit/data/repositories/location_repository.dart';
 import 'package:weather_fit/data/repositories/outfit_repository.dart';
 import 'package:weather_fit/di/dependencies.dart';
+import 'package:weather_fit/entities/enums/temperature_units.dart';
 import 'package:weather_fit/entities/models/weather/weather.dart';
 import 'package:weather_fit/env/env.dart';
 import 'package:weather_fit/localization/localization_delegate_getter.dart'
@@ -442,7 +443,12 @@ Future<bool> _performWidgetUpdateTick() async {
         remoteDataSource,
       );
 
-      final Weather weather = Weather.fromRepository(domainWeather);
+      final TemperatureUnits units = localDataSource.getTemperatureUnits();
+
+      final Weather weather = Weather.fromRepository(
+        domainWeather,
+        units: units,
+      );
 
       await homeWidgetService.updateHomeWidget(
         localDataSource: localDataSource,

@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_translate/flutter_translate.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:weather_fit/entities/models/weather/weather.dart';
 import 'package:weather_fit/extensions/build_context_extensions.dart';
 import 'package:weather_fit/res/constants/constants.dart' as constants;
@@ -27,8 +27,6 @@ class _SettingsPageState extends State<SettingsPage> {
         ? SettingsPageExtraSmallLayout(
             rebuildSettingsWhen: _isSettingsChanged,
             onLanguageChanged: _changeLanguage,
-            onDayStartHourChanged: _changeDayStartHour,
-            onNightStartHourChanged: _changeNightStartHour,
             rebuildUnitsWhen: _isUnitsChanged,
             onUnitsChanged: _changeUnits,
             onAboutTap: _navigateToAbout,
@@ -42,8 +40,6 @@ class _SettingsPageState extends State<SettingsPage> {
         : SettingsPageDefaultLayout(
             rebuildSettingsWhen: _isSettingsChanged,
             onLanguageChanged: _changeLanguage,
-            onDayStartHourChanged: _changeDayStartHour,
-            onNightStartHourChanged: _changeNightStartHour,
             rebuildUnitsWhen: _isUnitsChanged,
             onUnitsChanged: _changeUnits,
             onAboutTap: _navigateToAbout,
@@ -110,13 +106,12 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _isSettingsChanged(SettingsState previous, SettingsState current) {
     return previous.language != current.language ||
         previous.widgetUpdateFrequency != current.widgetUpdateFrequency ||
-        previous.dayStartHour != current.dayStartHour ||
-        previous.nightStartHour != current.nightStartHour ||
         previous.debugWeatherProviderOpenWeatherMap !=
             current.debugWeatherProviderOpenWeatherMap ||
         previous.debugForceNight != current.debugForceNight ||
         previous.isWeatherBackgroundEnabled !=
-            current.isWeatherBackgroundEnabled;
+            current.isWeatherBackgroundEnabled ||
+        previous.appVersion != current.appVersion;
   }
 
   void _changeLanguage(Language language) {
@@ -127,14 +122,6 @@ class _SettingsPageState extends State<SettingsPage> {
         context.read<SettingsBloc>().add(ChangeLanguageEvent(language));
       }
     });
-  }
-
-  void _changeDayStartHour(int hour) {
-    context.read<SettingsBloc>().add(ChangeDayStartHourEvent(hour));
-  }
-
-  void _changeNightStartHour(int hour) {
-    context.read<SettingsBloc>().add(ChangeNightStartHourEvent(hour));
   }
 
   Future<void> _handleLocationSearchAndFetchWeather() async {

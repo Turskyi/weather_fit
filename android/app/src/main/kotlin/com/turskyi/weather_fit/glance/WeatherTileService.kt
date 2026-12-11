@@ -30,7 +30,7 @@ class WeatherTileService : androidx.wear.tiles.TileService() {
         }
 
         val tile = androidx.wear.tiles.TileBuilders.Tile.Builder()
-            .setResourcesVersion("${weather.location}_${weather.temperature}_${weather.imagePath.isNotBlank()}")
+            .setResourcesVersion("${weather.location}_${weather.temperature}_${weather.imagePath}_${weather.lastUpdated}")
             .setTileTimeline(
                 androidx.wear.protolayout.TimelineBuilders.Timeline.Builder()
                     .addTimelineEntry(
@@ -54,7 +54,7 @@ class WeatherTileService : androidx.wear.tiles.TileService() {
         val weather = WeatherTileData.from(this)
         val builder =
             androidx.wear.protolayout.ResourceBuilders.Resources.Builder()
-                .setVersion("${weather.location}_${weather.temperature}_${weather.imagePath.isNotBlank()}")
+                .setVersion("${weather.location}_${weather.temperature}_${weather.imagePath}_${weather.lastUpdated}")
 
         if (weather.hasImage) {
             val file = File(weather.imagePath)
@@ -134,104 +134,110 @@ class WeatherTileService : androidx.wear.tiles.TileService() {
         val primaryColor =
             if (weather.hasWeather) Color.WHITE else Color.YELLOW
 
-        val temperatureText = if (weather.hasWeather) weather.temperature else "Syncing..."
-        val lastUpdatedText = if (weather.hasWeather && weather.lastUpdated.isNotBlank()) {
-            val raw = weather.lastUpdated
-            when {
-                raw.contains(",") && raw.contains(" - ") -> {
-                    val datePart = raw.substringBefore(",").trim()
-                    val timePart = raw.substringAfter(" - ").trim()
-                    "$datePart, $timePart"
-                }
-                raw.contains(",") && raw.contains(" at ") -> {
-                    val datePart = raw.substringBefore(",").trim()
-                    val timePart = raw.substringAfter(" at ").trim()
-                    "$datePart, $timePart"
-                }
-                raw.contains(" - ") -> raw.substringAfter(" - ").trim()
-                raw.contains(" at ") -> raw.substringAfter(" at ").trim()
-                else -> raw
-            }
-        } else {
-            ""
-        }
+        val temperatureText =
+            if (weather.hasWeather) weather.temperature else "Syncing..."
+        val lastUpdatedText =
+            if (weather.hasWeather && weather.lastUpdated.isNotBlank()) {
+                val raw = weather.lastUpdated
+                when {
+                    raw.contains(",") && raw.contains(" - ") -> {
+                        val datePart = raw.substringBefore(",").trim()
+                        val timePart = raw.substringAfter(" - ").trim()
+                        "$datePart, $timePart"
+                    }
 
-        val column = androidx.wear.protolayout.LayoutElementBuilders.Column.Builder()
-            .setWidth(androidx.wear.protolayout.DimensionBuilders.expand())
-            .setHorizontalAlignment(androidx.wear.protolayout.LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER)
-            .addContent(
-                androidx.wear.protolayout.LayoutElementBuilders.Text.Builder()
-                    .setText(if (weather.hasWeather) weather.location else "WeatherFit")
-                    .setMaxLines(1)
-                    .setOverflow(androidx.wear.protolayout.LayoutElementBuilders.TEXT_OVERFLOW_ELLIPSIZE)
-                    .setFontStyle(
-                        androidx.wear.protolayout.LayoutElementBuilders.FontStyle.Builder()
-                            .setSize(
-                                androidx.wear.protolayout.DimensionBuilders.sp(
-                                    14f
-                                )
-                            )
-                            .setColor(
-                                androidx.wear.protolayout.ColorBuilders.argb(
-                                    Color.LTGRAY
-                                )
-                            )
-                            .setWeight(androidx.wear.protolayout.LayoutElementBuilders.FONT_WEIGHT_BOLD)
-                            .build()
-                    )
-                    .build()
-            )
-            .addContent(
-                if (weather.hasImage) {
-                    androidx.wear.protolayout.LayoutElementBuilders.Image.Builder()
-                        .setResourceId("outfit_image")
-                        .setWidth(
-                            androidx.wear.protolayout.DimensionBuilders.dp(
-                                68f
-                            )
-                        )
-                        .setHeight(
-                            androidx.wear.protolayout.DimensionBuilders.dp(
-                                68f
-                            )
-                        )
-                        .build()
-                } else {
+                    raw.contains(",") && raw.contains(" at ") -> {
+                        val datePart = raw.substringBefore(",").trim()
+                        val timePart = raw.substringAfter(" at ").trim()
+                        "$datePart, $timePart"
+                    }
+
+                    raw.contains(" - ") -> raw.substringAfter(" - ").trim()
+                    raw.contains(" at ") -> raw.substringAfter(" at ").trim()
+                    else -> raw
+                }
+            } else {
+                ""
+            }
+
+        val column =
+            androidx.wear.protolayout.LayoutElementBuilders.Column.Builder()
+                .setWidth(androidx.wear.protolayout.DimensionBuilders.expand())
+                .setHorizontalAlignment(androidx.wear.protolayout.LayoutElementBuilders.HORIZONTAL_ALIGN_CENTER)
+                .addContent(
                     androidx.wear.protolayout.LayoutElementBuilders.Text.Builder()
-                        .setText(if (weather.hasWeather) weather.emoji else "☀️")
+                        .setText(if (weather.hasWeather) weather.location else "WeatherFit")
+                        .setMaxLines(1)
+                        .setOverflow(androidx.wear.protolayout.LayoutElementBuilders.TEXT_OVERFLOW_ELLIPSIZE)
                         .setFontStyle(
                             androidx.wear.protolayout.LayoutElementBuilders.FontStyle.Builder()
                                 .setSize(
                                     androidx.wear.protolayout.DimensionBuilders.sp(
-                                        40f
+                                        14f
                                     )
                                 )
+                                .setColor(
+                                    androidx.wear.protolayout.ColorBuilders.argb(
+                                        Color.LTGRAY
+                                    )
+                                )
+                                .setWeight(androidx.wear.protolayout.LayoutElementBuilders.FONT_WEIGHT_BOLD)
                                 .build()
                         )
                         .build()
-                }
-            )
-            .addContent(
-                androidx.wear.protolayout.LayoutElementBuilders.Text.Builder()
-                    .setText(temperatureText)
-                    .setMaxLines(1)
-                    .setFontStyle(
-                        androidx.wear.protolayout.LayoutElementBuilders.FontStyle.Builder()
-                            .setSize(
-                                androidx.wear.protolayout.DimensionBuilders.sp(
-                                    26f
+                )
+                .addContent(
+                    if (weather.hasImage) {
+                        @Suppress("DEPRECATION")
+                        androidx.wear.protolayout.LayoutElementBuilders.Image.Builder()
+                            .setResourceId("outfit_image")
+                            .setWidth(
+                                androidx.wear.protolayout.DimensionBuilders.dp(
+                                    68f
                                 )
                             )
-                            .setColor(
-                                androidx.wear.protolayout.ColorBuilders.argb(
-                                    primaryColor
+                            .setHeight(
+                                androidx.wear.protolayout.DimensionBuilders.dp(
+                                    68f
                                 )
                             )
-                            .setWeight(androidx.wear.protolayout.LayoutElementBuilders.FONT_WEIGHT_BOLD)
                             .build()
-                    )
-                    .build()
-            )
+                    } else {
+                        androidx.wear.protolayout.LayoutElementBuilders.Text.Builder()
+                            .setText(if (weather.hasWeather) weather.emoji else "☀️")
+                            .setFontStyle(
+                                androidx.wear.protolayout.LayoutElementBuilders.FontStyle.Builder()
+                                    .setSize(
+                                        androidx.wear.protolayout.DimensionBuilders.sp(
+                                            40f
+                                        )
+                                    )
+                                    .build()
+                            )
+                            .build()
+                    }
+                )
+                .addContent(
+                    androidx.wear.protolayout.LayoutElementBuilders.Text.Builder()
+                        .setText(temperatureText)
+                        .setMaxLines(1)
+                        .setFontStyle(
+                            androidx.wear.protolayout.LayoutElementBuilders.FontStyle.Builder()
+                                .setSize(
+                                    androidx.wear.protolayout.DimensionBuilders.sp(
+                                        26f
+                                    )
+                                )
+                                .setColor(
+                                    androidx.wear.protolayout.ColorBuilders.argb(
+                                        primaryColor
+                                    )
+                                )
+                                .setWeight(androidx.wear.protolayout.LayoutElementBuilders.FONT_WEIGHT_BOLD)
+                                .build()
+                        )
+                        .build()
+                )
 
         if (lastUpdatedText.isNotBlank()) {
             column.addContent(
@@ -256,31 +262,33 @@ class WeatherTileService : androidx.wear.tiles.TileService() {
             )
         }
 
-        val padding = androidx.wear.protolayout.ModifiersBuilders.Padding.Builder()
-            .setTop(androidx.wear.protolayout.DimensionBuilders.dp(10f))
-            .setBottom(androidx.wear.protolayout.DimensionBuilders.dp(10f))
-            .setStart(androidx.wear.protolayout.DimensionBuilders.dp(12f))
-            .setEnd(androidx.wear.protolayout.DimensionBuilders.dp(12f))
-            .build()
+        val padding =
+            androidx.wear.protolayout.ModifiersBuilders.Padding.Builder()
+                .setTop(androidx.wear.protolayout.DimensionBuilders.dp(10f))
+                .setBottom(androidx.wear.protolayout.DimensionBuilders.dp(10f))
+                .setStart(androidx.wear.protolayout.DimensionBuilders.dp(12f))
+                .setEnd(androidx.wear.protolayout.DimensionBuilders.dp(12f))
+                .build()
 
-        val modifiers = androidx.wear.protolayout.ModifiersBuilders.Modifiers.Builder()
-            .setPadding(padding)
-            .setClickable(
-                androidx.wear.protolayout.ModifiersBuilders.Clickable.Builder()
-                    .setId("open_app")
-                    .setOnClick(
-                        androidx.wear.protolayout.ActionBuilders.LaunchAction.Builder()
-                            .setAndroidActivity(
-                                androidx.wear.protolayout.ActionBuilders.AndroidActivity.Builder()
-                                    .setPackageName(this.packageName)
-                                    .setClassName("com.turskyi.weather_fit.MainActivity")
-                                    .build()
-                            )
-                            .build()
-                    )
-                    .build()
-            )
-            .build()
+        val modifiers =
+            androidx.wear.protolayout.ModifiersBuilders.Modifiers.Builder()
+                .setPadding(padding)
+                .setClickable(
+                    androidx.wear.protolayout.ModifiersBuilders.Clickable.Builder()
+                        .setId("open_app")
+                        .setOnClick(
+                            androidx.wear.protolayout.ActionBuilders.LaunchAction.Builder()
+                                .setAndroidActivity(
+                                    androidx.wear.protolayout.ActionBuilders.AndroidActivity.Builder()
+                                        .setPackageName(this.packageName)
+                                        .setClassName("com.turskyi.weather_fit.MainActivity")
+                                        .build()
+                                )
+                                .build()
+                        )
+                        .build()
+                )
+                .build()
 
         return androidx.wear.protolayout.LayoutElementBuilders.Box.Builder()
             .setWidth(androidx.wear.protolayout.DimensionBuilders.expand())
@@ -307,68 +315,40 @@ private data class WeatherTileData(
     val hasImage: Boolean
         get() = imagePath.isNotBlank()
 
-    val backgroundColor: Int
-        get() = if (!isWeatherBackgroundEnabled) Color.BLACK
-        else weatherBackgroundColor(weatherCode, isNight())
-
     companion object {
         fun from(context: Context): WeatherTileData {
             val prefs = HomeWidgetPlugin.getData(context)
-           return WeatherTileData(
-               location = prefs.getString("text_location", "").orEmpty(),
-               emoji = prefs.getString("weatherfit_text_emoji", "☀️")
-                   .orEmpty(),
-               temperature = prefs.getString("text_temperature", "").orEmpty(),
-               recommendation = prefs.getString(
-                   "weatherfit_text_recommendation",
-                   ""
-               ).orEmpty(),
-               weatherCode = prefs.getInt("weather_code", -1),
-               isWeatherBackgroundEnabled = prefs.getBoolean(
-                   "weatherfit_is_weather_background_enabled",
-                   true
-               ),
-               imagePath = prefs.getString("image_weather", "").orEmpty(),
-               lastUpdated = prefs.getString("weatherfit_text_last_updated", "").orEmpty(),
-           )
-       }
+            return WeatherTileData(
+                location = prefs.getString("text_location", "").orEmpty(),
+                emoji = prefs.getString("weatherfit_text_emoji", "☀️")
+                    .orEmpty(),
+                temperature = prefs.getString("text_temperature", "").orEmpty(),
+                recommendation = prefs.getString(
+                    "weatherfit_text_recommendation",
+                    ""
+                ).orEmpty(),
+                weatherCode = prefs.getInt("weather_code", -1),
+                isWeatherBackgroundEnabled = prefs.getBoolean(
+                    "weatherfit_is_weather_background_enabled",
+                    true
+                ),
+                imagePath = prefs.getString("image_weather", "").orEmpty(),
+                lastUpdated = prefs.getString(
+                    "weatherfit_text_last_updated",
+                    ""
+                ).orEmpty(),
+            )
+        }
 
-       fun empty(): WeatherTileData = WeatherTileData(
-           location = "",
-           emoji = "☀️",
-           temperature = "",
-           recommendation = "",
-           weatherCode = -1,
-           isWeatherBackgroundEnabled = true,
-           imagePath = "",
-           lastUpdated = "",
-       )
-   }
-}
-
-private fun isNight(): Boolean {
-    val hour =
-        java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-    return hour !in 6..<21
-}
-
-private fun weatherBackgroundColor(code: Int, isNight: Boolean): Int {
-    return when {
-        code == 0 || code == 800 -> if (isNight) Color.rgb(
-            26,
-            26,
-            51
-        ) else Color.rgb(255, 153, 0)
-
-        (code in 1..3) || code == 45 || code == 48 || (code in 701..799) || (code in 801..804) ->
-            if (isNight) Color.rgb(38, 38, 51) else Color.rgb(128, 153, 178)
-
-        (code in 51..67) || (code in 80..82) || (code in 95..99) || (code in 200..599) ->
-            if (isNight) Color.rgb(26, 38, 64) else Color.rgb(51, 77, 128)
-
-        (code in 71..77) || (code in 85..86) || (code in 600..699) ->
-            if (isNight) Color.rgb(51, 51, 77) else Color.rgb(102, 128, 179)
-
-        else -> if (isNight) Color.rgb(26, 13, 51) else Color.rgb(98, 0, 238)
+        fun empty(): WeatherTileData = WeatherTileData(
+            location = "",
+            emoji = "☀️",
+            temperature = "",
+            recommendation = "",
+            weatherCode = -1,
+            isWeatherBackgroundEnabled = true,
+            imagePath = "",
+            lastUpdated = "",
+        )
     }
 }

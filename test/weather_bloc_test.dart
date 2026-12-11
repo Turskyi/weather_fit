@@ -9,6 +9,7 @@ import 'package:weather_fit/data/data_sources/local/local_data_source.dart';
 import 'package:weather_fit/data/repositories/outfit_repository.dart';
 import 'package:weather_fit/entities/enums/temperature_units.dart';
 import 'package:weather_fit/entities/enums/weather_fetch_origin.dart';
+import 'package:weather_fit/entities/models/outfit/outfit_image.dart';
 import 'package:weather_fit/entities/models/temperature/temperature.dart';
 import 'package:weather_fit/entities/models/weather/weather.dart';
 import 'package:weather_fit/res/extensions/double_extension.dart';
@@ -391,6 +392,42 @@ void main() {
 
       group('toggleUnits', () {
         blocTest<WeatherBloc, WeatherState>(
+          'preserves isDay == false (night mode) when toggling units',
+          build: () => weatherBloc,
+          seed: () => WeatherSuccess(
+            locale: dummy_constants.dummyLocale,
+            dailyForecast: const DailyForecastDomain(
+              forecast: <ForecastItemDomain>[],
+            ),
+            weather: Weather(
+              location: dummy_constants.dummyLocation,
+              temperature: const Temperature(
+                value: dummy_constants.dummyWeatherTemperature,
+              ),
+              lastUpdatedDateTime: DateTime(2025),
+              condition: WeatherCondition.clear,
+              temperatureUnits: TemperatureUnits.fahrenheit,
+              countryCode: dummy_constants.dummyCountryCode,
+              description: '',
+              code: 0,
+              locale: 'en',
+              isDay: false,
+            ),
+            date: DateTime.now(),
+          ),
+          act: (WeatherBloc bloc) => bloc.add(const ToggleUnits()),
+          expect: () => <Matcher>[
+            isA<WeatherSuccess>()
+                .having((WeatherSuccess s) => s.weather.isDay, 'isDay', false)
+                .having(
+                  (WeatherSuccess s) => s.weather.temperatureUnits,
+                  'units',
+                  TemperatureUnits.celsius,
+                ),
+          ],
+        );
+
+        blocTest<WeatherBloc, WeatherState>(
           'emits updated units when status is not success',
           build: () => weatherBloc,
           seed: () {
@@ -604,6 +641,78 @@ void main() {
                 outfitRepository: mockOutfitRepository,
               ),
             );
+          },
+        );
+
+        blocTest<WeatherBloc, WeatherState>(
+          'invokes HomeWidgetService when GetOutfitEvent is dispatched and '
+          'forecast exists',
+          setUp: () {
+            when(
+              () => mockOutfitRepository.getOutfitRecommendation(any()),
+            ).thenReturn('Wear a warm jacket');
+            when(
+              () => mockOutfitRepository.getOutfitImage(any()),
+            ).thenAnswer((_) async => const OutfitImage.empty());
+          },
+          build: () => weatherBloc,
+          seed: () => WeatherSuccess(
+            locale: dummy_constants.dummyLocale,
+            weather: Weather(
+              location: dummy_constants.dummyLocation,
+              temperature: const Temperature(
+                value: dummy_constants.dummyWeatherTemperature,
+              ),
+              lastUpdatedDateTime: DateTime(2025),
+              condition: WeatherCondition.clear,
+              temperatureUnits: TemperatureUnits.celsius,
+              countryCode: dummy_constants.dummyCountryCode,
+              description: dummy_constants.dummyWeatherDescription,
+              code: dummy_constants.dummyWeatherCode,
+              locale: dummy_constants.dummyLocale,
+            ),
+            dailyForecast: const DailyForecastDomain(
+              forecast: <ForecastItemDomain>[
+                ForecastItemDomain(
+                  time: dummy_constants.dummyForecastTime,
+                  temperature: dummy_constants.dummyWeatherTemperature,
+                  weatherCode: dummy_constants.dummyWeatherCode,
+                ),
+              ],
+            ),
+            date: DateTime(2025),
+          ),
+          act: (WeatherBloc bloc) => bloc.add(
+            GetOutfitEvent(
+              weather: Weather(
+                location: dummy_constants.dummyLocation,
+                temperature: const Temperature(
+                  value: dummy_constants.dummyWeatherTemperature,
+                ),
+                lastUpdatedDateTime: DateTime(2025),
+                condition: WeatherCondition.clear,
+                temperatureUnits: TemperatureUnits.celsius,
+                countryCode: dummy_constants.dummyCountryCode,
+                description: dummy_constants.dummyWeatherDescription,
+                code: dummy_constants.dummyWeatherCode,
+                locale: dummy_constants.dummyLocale,
+              ),
+              origin: WeatherFetchOrigin.defaultDevice,
+            ),
+          ),
+          expect: () => <TypeMatcher<WeatherState>>[
+            isA<LoadingOutfitState>(),
+            isA<WeatherSuccess>(),
+          ],
+          verify: (_) {
+            verify(
+              () => mockHomeWidgetService.updateHomeWidget(
+                localDataSource: localDataSource,
+                weather: any(named: 'weather'),
+                forecast: any(named: 'forecast'),
+                outfitRepository: mockOutfitRepository,
+              ),
+            ).called(1);
           },
         );
       });

@@ -10,22 +10,44 @@ plugins {
 def keyProperties = new Properties()
 def keyPropertiesFile = rootProject.file('key.properties')
 if (keyPropertiesFile.exists()) {
-    keyPropertiesFile.withReader('UTF-8') { reader -> //noinspection GroovyAssignabilityCheck
+    keyPropertiesFile.withReader('UTF-8') { reader ->
         keyProperties.load(reader)
     }
 }
 
 // Debug environment variables.
-def signingKeyDebugPath = keyProperties.getProperty('SIGNING_KEY_DEBUG_PATH') ?: rootProject.SIGNING_KEY_DEBUG_PATH
-def signingKeyDebugPassword = keyProperties.getProperty('SIGNING_KEY_DEBUG_PASSWORD') ?: rootProject.SIGNING_KEY_DEBUG_PASSWORD
-def signingKeyDebugKey = keyProperties.getProperty('SIGNING_KEY_DEBUG_KEY') ?: rootProject.SIGNING_KEY_DEBUG_KEY
-def signingKeyDebugKeyPassword = keyProperties.getProperty('SIGNING_KEY_DEBUG_KEY_PASSWORD') ?: rootProject.SIGNING_KEY_DEBUG_KEY_PASSWORD
+def signingKeyDebugPath = keyProperties.getProperty(
+        'SIGNING_KEY_DEBUG_PATH',
+) ?: rootProject.SIGNING_KEY_DEBUG_PATH
+
+def signingKeyDebugPassword = keyProperties.getProperty(
+        'SIGNING_KEY_DEBUG_PASSWORD',
+) ?: rootProject.SIGNING_KEY_DEBUG_PASSWORD
+
+def signingKeyDebugKey = keyProperties.getProperty(
+        'SIGNING_KEY_DEBUG_KEY',
+) ?: rootProject.SIGNING_KEY_DEBUG_KEY
+
+def signingKeyDebugKeyPassword = keyProperties.getProperty(
+        'SIGNING_KEY_DEBUG_KEY_PASSWORD',
+) ?: rootProject.SIGNING_KEY_DEBUG_KEY_PASSWORD
 
 // Release environment variables.
-def signingKeyReleasePath = keyProperties.getProperty('SIGNING_KEY_RELEASE_PATH') ?: rootProject.SIGNING_KEY_RELEASE_PATH
-def signingKeyReleasePassword = keyProperties.getProperty('SIGNING_KEY_RELEASE_PASSWORD') ?: rootProject.SIGNING_KEY_RELEASE_PASSWORD
-def signingKeyReleaseKey = keyProperties.getProperty('SIGNING_KEY_RELEASE_KEY') ?: rootProject.SIGNING_KEY_RELEASE_KEY
-def signingKeyReleaseKeyPassword = keyProperties.getProperty('SIGNING_KEY_RELEASE_KEY_PASSWORD') ?: rootProject.SIGNING_KEY_RELEASE_KEY_PASSWORD
+def signingKeyReleasePath = keyProperties.getProperty(
+        'SIGNING_KEY_RELEASE_PATH',
+) ?: rootProject.SIGNING_KEY_RELEASE_PATH
+
+def signingKeyReleasePassword = keyProperties.getProperty(
+        'SIGNING_KEY_RELEASE_PASSWORD',
+) ?: rootProject.SIGNING_KEY_RELEASE_PASSWORD
+
+def signingKeyReleaseKey = keyProperties.getProperty(
+        'SIGNING_KEY_RELEASE_KEY',
+) ?: rootProject.SIGNING_KEY_RELEASE_KEY
+
+def signingKeyReleaseKeyPassword = keyProperties.getProperty(
+        'SIGNING_KEY_RELEASE_KEY_PASSWORD',
+) ?: rootProject.SIGNING_KEY_RELEASE_KEY_PASSWORD
 
 android {
     namespace = rootProject.application_id
@@ -181,9 +203,9 @@ flutter {
     source = "../.."
 }
 dependencies {
-    implementation 'com.google.firebase:firebase-crashlytics:20.1.1'
-    implementation 'com.google.firebase:firebase-analytics:23.2.0'
-    implementation 'com.google.code.gson:gson:2.14.0'
+    implementation 'com.google.firebase:firebase-crashlytics:21.1.0'
+    implementation 'com.google.firebase:firebase-analytics:24.0.0'
+    implementation 'com.google.code.gson:gson:2.15.0'
     implementation "androidx.wear:wear-input:1.2.0"
 
     // Native Wear OS Tile API. This is kept separate from HomeWidget's
