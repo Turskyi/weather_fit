@@ -16,23 +16,23 @@ again. 🌤️👕👖👞"
 
 publish_to: 'none'
 
-version: 0.6.6+66
+version: 0.6.7+67
 
 environment:
   sdk: '>=3.9.2 <4.0.0'
 
 dependencies:
-  bloc: ^9.2.2
+  bloc: ^9.2.3
   collection: ^1.19.1
-  cupertino_ui: any
+  cupertino_ui: ^1.1.8
   dio: ^5.11.1
 
-  envied: ^1.3.10
+  envied: ^1.3.11
   equatable: ^3.0.0
   feedback: ^3.2.0
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.2
+  flutter_bloc: ^9.1.3
   flutter_email_sender: ^11.2.0
   flutter_localizations:
     sdk: flutter
@@ -43,16 +43,16 @@ dependencies:
       ref: master
   flutter_web_plugins:
     sdk: flutter
-  geocoding: ^5.0.1
-  geolocator: ^14.1.2
+  geocoding: ^5.1.0
+  geolocator: ^14.2.0
   home_widget: ^0.10.0
-  http: ^1.6.0
-  hydrated_bloc: ^11.0.1
+  http: ^1.7.0
+  hydrated_bloc: ^11.0.2
   in_app_update: ^5.0.0
   intl: ^0.20.3
   json_annotation: ^4.12.0
   location: ^10.2.0
-  material_ui: any
+  material_ui: ^1.13.0
   meta: ^1.19.0
   nested: ^1.0.0
   nominatim_api:
@@ -61,7 +61,7 @@ dependencies:
     path: packages/open_meteo_api
   package_info_plus: ^10.2.2
   path_provider: ^2.1.6
-  permission_handler: ^13.0.2
+  permission_handler: ^13.1.1
   resend: ^1.0.0
   retrofit: ^4.10.0
   shared_preferences: ^2.5.6
@@ -71,10 +71,10 @@ dependencies:
     path: packages/weather_repository
   workmanager: ^0.10.10
 dev_dependencies:
-  bloc_test: ^10.0.1
-  build_runner: any
+  bloc_test: ^10.0.2
+  build_runner: ^2.17.1
 
-  envied_generator: ^1.3.10
+  envied_generator: ^1.3.11
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
@@ -86,7 +86,7 @@ flutter:
   uses-material-design: true
 
   config:
-    enable-swift-package-manager: false
+    enable-swift-package-manager: true
     # Temporary workaround for:
     # "LLDB is taking longer than expected to start debugging the app"
     # Remove this once the LLDB startup warning no longer appears

@@ -77,418 +77,467 @@ class SettingsPageDefaultLayout extends StatelessWidget {
         alignment: Alignment.topCenter,
         children: <Widget>[
           const Background(),
-          Container(
-            padding: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0.0),
-            constraints: BoxConstraints(maxWidth: context.maxWidth),
-            child: ListView(
-              children: <Widget>[
-                // Language Selector Card.
-                BlocBuilder<SettingsBloc, SettingsState>(
-                  buildWhen: rebuildSettingsWhen,
-                  builder: (BuildContext _, SettingsState settingsState) {
-                    return Card(
-                      elevation: 2.0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
+          ListView(
+            padding: EdgeInsets.fromLTRB(
+              16.0,
+              MediaQuery.paddingOf(context).top + kToolbarHeight + 16.0,
+              16.0,
+              0.0,
+            ),
+            children: <Widget>[
+              Align(
+                alignment: Alignment.topCenter,
+                child: Container(
+                  constraints: BoxConstraints(maxWidth: context.maxWidth),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      // Language Selector Card.
+                      BlocBuilder<SettingsBloc, SettingsState>(
+                        buildWhen: rebuildSettingsWhen,
+                        builder: (BuildContext _, SettingsState settingsState) {
+                          return Card(
+                            elevation: 2.0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10.0),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(16.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  Text(
+                                    translate('settings.language'),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  SegmentedButton<Language>(
+                                    segments: Language.values.map((
+                                      Language language,
+                                    ) {
+                                      return ButtonSegment<Language>(
+                                        value: language,
+                                        label: Text(
+                                          translate(language.isoLanguageCode),
+                                        ),
+                                      );
+                                    }).toList(),
+                                    selected: <Language>{
+                                      settingsState.language,
+                                    },
+                                    onSelectionChanged: _onLanguageSelected,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Text(
-                              translate('settings.language'),
+                      const SizedBox(height: 20),
+                      BlocBuilder<SettingsBloc, SettingsState>(
+                        buildWhen: rebuildSettingsWhen,
+                        builder: (BuildContext context, SettingsState state) {
+                          return Card(
+                            elevation: 2.0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10.0),
+                            ),
+                            child: SwitchListTile(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10.0),
+                              ),
+                              title: Text(
+                                translate('settings.weather_background'),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              subtitle: Text(
+                                translate(
+                                  'settings.weather_background_subtitle',
+                                ),
+                              ),
+                              value: state.isWeatherBackgroundEnabled,
+                              onChanged: (bool value) {
+                                context.read<SettingsBloc>().add(
+                                  ToggleWeatherBackgroundEvent(value),
+                                );
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 20),
+                      BlocBuilder<WeatherBloc, WeatherState>(
+                        buildWhen: rebuildUnitsWhen,
+                        builder: (BuildContext context, WeatherState state) {
+                          // Determine which subtitle to show
+                          final String subtitleKey = state.isCelsius
+                              ? 'settings.temperature_units_subtitle_metric'
+                              : 'settings.temperature_units_subtitle_imperial';
+
+                          return Card(
+                            elevation: 2.0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10.0),
+                            ),
+                            child: ListTile(
+                              title: Text(
+                                translate('settings.temperature_units'),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              subtitle: Text(translate(subtitleKey)),
+                              trailing: Switch(
+                                value: state.weather.temperatureUnits.isCelsius,
+                                onChanged: onUnitsChanged,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                      if (!kIsWeb) ...<Widget>[
+                        const SizedBox(height: 20),
+                        // Home Widget Updates Card.
+                        BlocBuilder<SettingsBloc, SettingsState>(
+                          buildWhen: rebuildSettingsWhen,
+                          builder: (BuildContext context, SettingsState state) {
+                            final bool isAndroid =
+                                defaultTargetPlatform == TargetPlatform.android;
+
+                            final Map<int, String> options = isAndroid
+                                ? <int, String>{
+                                    15: translate('settings.frequency_15m'),
+                                    30: translate('settings.frequency_30m'),
+                                    60: translate('settings.frequency_1h'),
+                                    constant.kAndroidDefaultMinutesFrequency:
+                                        translate('settings.frequency_2h'),
+                                    360: translate('settings.frequency_6h'),
+                                    720: translate('settings.frequency_12h'),
+                                    1440: translate('settings.frequency_24h'),
+                                  }
+                                : <int, String>{
+                                    60: translate('settings.frequency_1h'),
+                                    constant.kIosDefaultMinutesFrequency:
+                                        translate('settings.frequency_3h'),
+                                    360: translate('settings.frequency_6h'),
+                                    720: translate('settings.frequency_12h'),
+                                    1440: translate('settings.frequency_24h'),
+                                  };
+
+                            final String widgetTitleKey =
+                                'settings.widget_updates_title';
+                            final String widgetSubtitleKey =
+                                'settings.widget_updates_subtitle';
+
+                            return Card(
+                              elevation: 2.0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10.0),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(16.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Row(
+                                      children: <Widget>[
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: <Widget>[
+                                              Text(
+                                                translate(widgetTitleKey),
+                                                style: const TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 4),
+                                              Text(
+                                                translate(
+                                                  widgetSubtitleKey,
+                                                  args: <String, Object?>{
+                                                    constant.kAppNameArg:
+                                                        constant.kAppName,
+                                                  },
+                                                ),
+                                                style: const TextStyle(
+                                                  fontSize: 12,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        IconButton(
+                                          icon: const Icon(Icons.info_outline),
+                                          onPressed: () {
+                                            _showWidgetInfoDialog(context);
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 12),
+                                    LayoutBuilder(
+                                      builder:
+                                          (
+                                            BuildContext context,
+                                            BoxConstraints constraints,
+                                          ) {
+                                            // Use Dropdown if space is limited,
+                                            // otherwise SegmentedButton.
+                                            if (constraints.maxWidth < 400) {
+                                              return DropdownButton<int>(
+                                                value:
+                                                    state.widgetUpdateFrequency,
+                                                isExpanded: true,
+                                                items: options.entries.map((
+                                                  MapEntry<int, String> entry,
+                                                ) {
+                                                  return DropdownMenuItem<int>(
+                                                    value: entry.key,
+                                                    child: Text(entry.value),
+                                                  );
+                                                }).toList(),
+                                                onChanged: (int? value) {
+                                                  if (value != null) {
+                                                    onUpdateFrequencyChanged(
+                                                      value,
+                                                    );
+                                                  }
+                                                },
+                                              );
+                                            }
+                                            return SegmentedButton<int>(
+                                              segments: options.entries.map((
+                                                MapEntry<int, String> entry,
+                                              ) {
+                                                return ButtonSegment<int>(
+                                                  value: entry.key,
+                                                  label: Text(
+                                                    entry.value,
+                                                    style: const TextStyle(
+                                                      fontSize: 10,
+                                                    ),
+                                                  ),
+                                                );
+                                              }).toList(),
+                                              selected: <int>{
+                                                state.widgetUpdateFrequency,
+                                              },
+                                              onSelectionChanged:
+                                                  (Set<int> value) {
+                                                    onUpdateFrequencyChanged(
+                                                      value.first,
+                                                    );
+                                                  },
+                                            );
+                                          },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                      if (!kIsWeb &&
+                          platform.defaultTargetPlatform ==
+                              TargetPlatform.android &&
+                          !type.isWearDevice) ...<Widget>[
+                        const SizedBox(height: 20),
+                        Card(
+                          elevation: 2.0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0),
+                          ),
+                          child: ListTile(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10.0),
+                            ),
+                            title: Text(
+                              translate('settings.pin_widget'),
                               style: const TextStyle(
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            const SizedBox(height: 12),
-                            SegmentedButton<Language>(
-                              segments: Language.values.map((
-                                Language language,
-                              ) {
-                                return ButtonSegment<Language>(
-                                  value: language,
-                                  label: Text(
-                                    translate(language.isoLanguageCode),
-                                  ),
-                                );
-                              }).toList(),
-                              selected: <Language>{settingsState.language},
-                              onSelectionChanged: _onLanguageSelected,
+                            subtitle: Text(
+                              translate('settings.pin_widget_subtitle'),
                             ),
-                          ],
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                IconButton(
+                                  icon: const Icon(Icons.info_outline),
+                                  onPressed: () {
+                                    _showPinWidgetInfoDialog(context);
+                                  },
+                                ),
+                                const Icon(Icons.push_pin_outlined),
+                              ],
+                            ),
+                            onTap: onPinWidgetTap,
+                          ),
                         ),
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 20),
-                BlocBuilder<SettingsBloc, SettingsState>(
-                  buildWhen: rebuildSettingsWhen,
-                  builder: (BuildContext context, SettingsState state) {
-                    return Card(
-                      elevation: 2.0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                      child: SwitchListTile(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10.0),
-                        ),
-                        title: Text(
-                          translate('settings.weather_background'),
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        subtitle: Text(
-                          translate('settings.weather_background_subtitle'),
-                        ),
-                        value: state.isWeatherBackgroundEnabled,
-                        onChanged: (bool value) {
-                          context.read<SettingsBloc>().add(
-                            ToggleWeatherBackgroundEvent(value),
-                          );
-                        },
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 20),
-                BlocBuilder<WeatherBloc, WeatherState>(
-                  buildWhen: rebuildUnitsWhen,
-                  builder: (BuildContext context, WeatherState state) {
-                    // Determine which subtitle to show
-                    final String subtitleKey = state.isCelsius
-                        ? 'settings.temperature_units_subtitle_metric'
-                        : 'settings.temperature_units_subtitle_imperial';
-
-                    return Card(
-                      elevation: 2.0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                      child: ListTile(
-                        title: Text(
-                          translate('settings.temperature_units'),
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        subtitle: Text(translate(subtitleKey)),
-                        trailing: Switch(
-                          value: state.weather.temperatureUnits.isCelsius,
-                          onChanged: onUnitsChanged,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                if (!kIsWeb) ...<Widget>[
-                  const SizedBox(height: 20),
-                  // Home Widget Updates Card.
-                  BlocBuilder<SettingsBloc, SettingsState>(
-                    buildWhen: rebuildSettingsWhen,
-                    builder: (BuildContext context, SettingsState state) {
-                      final bool isAndroid =
-                          defaultTargetPlatform == TargetPlatform.android;
-
-                      final Map<int, String> options = isAndroid
-                          ? <int, String>{
-                              15: translate('settings.frequency_15m'),
-                              30: translate('settings.frequency_30m'),
-                              60: translate('settings.frequency_1h'),
-                              constant.kAndroidDefaultMinutesFrequency:
-                                  translate('settings.frequency_2h'),
-                              360: translate('settings.frequency_6h'),
-                              720: translate('settings.frequency_12h'),
-                              1440: translate('settings.frequency_24h'),
-                            }
-                          : <int, String>{
-                              60: translate('settings.frequency_1h'),
-                              constant.kIosDefaultMinutesFrequency: translate(
-                                'settings.frequency_3h',
-                              ),
-                              360: translate('settings.frequency_6h'),
-                              720: translate('settings.frequency_12h'),
-                              1440: translate('settings.frequency_24h'),
-                            };
-
-                      return Card(
+                      ],
+                      const SizedBox(height: 20),
+                      Card(
                         elevation: 2.0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10.0),
                         ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Row(
-                                children: <Widget>[
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: <Widget>[
-                                        Text(
-                                          translate(
-                                            'settings.widget_updates_title',
-                                          ),
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          translate(
-                                            'settings.widget_updates_subtitle',
-                                            args: <String, Object?>{
-                                              constant.kAppNameArg:
-                                                  constant.kAppName,
-                                            },
-                                          ),
-                                          style: const TextStyle(fontSize: 12),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  IconButton(
-                                    icon: const Icon(Icons.info_outline),
-                                    onPressed: () {
-                                      _showWidgetInfoDialog(context);
-                                    },
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 12),
-                              LayoutBuilder(
-                                builder:
-                                    (
-                                      BuildContext context,
-                                      BoxConstraints constraints,
-                                    ) {
-                                      // Use Dropdown if space is limited,
-                                      // otherwise SegmentedButton.
-                                      if (constraints.maxWidth < 400) {
-                                        return DropdownButton<int>(
-                                          value: state.widgetUpdateFrequency,
-                                          isExpanded: true,
-                                          items: options.entries.map((
-                                            MapEntry<int, String> entry,
-                                          ) {
-                                            return DropdownMenuItem<int>(
-                                              value: entry.key,
-                                              child: Text(entry.value),
-                                            );
-                                          }).toList(),
-                                          onChanged: (int? value) {
-                                            if (value != null) {
-                                              onUpdateFrequencyChanged(value);
-                                            }
-                                          },
-                                        );
-                                      }
-                                      return SegmentedButton<int>(
-                                        segments: options.entries.map((
-                                          MapEntry<int, String> entry,
-                                        ) {
-                                          return ButtonSegment<int>(
-                                            value: entry.key,
-                                            label: Text(
-                                              entry.value,
-                                              style: const TextStyle(
-                                                fontSize: 10,
-                                              ),
-                                            ),
-                                          );
-                                        }).toList(),
-                                        selected: <int>{
-                                          state.widgetUpdateFrequency,
-                                        },
-                                        onSelectionChanged: (Set<int> value) {
-                                          onUpdateFrequencyChanged(value.first);
-                                        },
-                                      );
-                                    },
-                              ),
-                            ],
+                        child: ListTile(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0),
                           ),
+                          title: Text(
+                            translate('about.title'),
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Text(
+                            translate('settings.about_app_subtitle'),
+                          ),
+                          trailing: const Icon(Icons.info_outline),
+                          onTap: onAboutTap,
                         ),
-                      );
-                    },
-                  ),
-                ],
-                if (!kIsWeb &&
-                    platform.defaultTargetPlatform == TargetPlatform.android &&
-                    !type.isWearDevice) ...<Widget>[
-                  const SizedBox(height: 20),
-                  Card(
-                    elevation: 2.0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
-                    child: ListTile(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
                       ),
-                      title: Text(
-                        translate('settings.pin_widget'),
-                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      const SizedBox(height: 20),
+                      Card(
+                        elevation: 2.0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.0),
+                        ),
+                        child: ListTile(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0),
+                          ),
+                          title: Text(
+                            translate('privacy_policy'),
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Text(
+                            translate('settings.about_app_subtitle'),
+                          ),
+                          trailing: const Icon(Icons.privacy_tip_outlined),
+                          onTap: onPrivacyTap,
+                        ),
                       ),
-                      subtitle: Text(translate('settings.pin_widget_subtitle')),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          IconButton(
-                            icon: const Icon(Icons.info_outline),
-                            onPressed: () {
-                              _showPinWidgetInfoDialog(context);
+                      const SizedBox(height: 20),
+                      Card(
+                        elevation: 2.0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.0),
+                        ),
+                        child: ListTile(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0),
+                          ),
+                          title: Text(
+                            translate('support_and_feedback'),
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Text(
+                            translate('settings.support_subtitle'),
+                          ),
+                          trailing: const Icon(Icons.help_outline),
+                          onTap: onSupportTap,
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      Card(
+                        elevation: 2.0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.0),
+                        ),
+                        child: ListTile(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0),
+                          ),
+                          title: Text(
+                            translate('feedback.title'),
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Text(
+                            translate('settings.feedback_subtitle'),
+                          ),
+                          trailing: const Icon(Icons.feedback_outlined),
+                          onTap: onFeedbackTap,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: BlocBuilder<SettingsBloc, SettingsState>(
+                          builder: (BuildContext ctx, SettingsState state) {
+                            final String versionLabel = translate(
+                              'app_version',
+                            );
+                            return Text(
+                              '$versionLabel: ${state.appVersion}',
+                              style: Theme.of(ctx).textTheme.bodySmall,
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      if (kDebugMode) ...<Widget>[
+                        Card(
+                          elevation: 2.0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0),
+                          ),
+                          child: BlocBuilder<SettingsBloc, SettingsState>(
+                            builder: (BuildContext ctx, SettingsState state) {
+                              return SwitchListTile(
+                                title: const Text('Force Night Mode (debug)'),
+                                subtitle: const Text(
+                                  'Switch "night" and "day" without waiting',
+                                ),
+                                value: state.debugForceNight,
+                                onChanged: (bool value) {
+                                  ctx.read<SettingsBloc>().add(
+                                    ToggleDebugForceNightEvent(value),
+                                  );
+                                },
+                              );
                             },
                           ),
-                          const Icon(Icons.push_pin_outlined),
-                        ],
-                      ),
-                      onTap: onPinWidgetTap,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 20),
-                Card(
-                  elevation: 2.0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.0),
-                  ),
-                  child: ListTile(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
-                    title: Text(
-                      translate('about.title'),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Text(translate('settings.about_app_subtitle')),
-                    trailing: const Icon(Icons.info_outline),
-                    onTap: onAboutTap,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Card(
-                  elevation: 2.0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.0),
-                  ),
-                  child: ListTile(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
-                    title: Text(
-                      translate('privacy_policy'),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Text(translate('settings.about_app_subtitle')),
-                    trailing: const Icon(Icons.privacy_tip_outlined),
-                    onTap: onPrivacyTap,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Card(
-                  elevation: 2.0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.0),
-                  ),
-                  child: ListTile(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
-                    title: Text(
-                      translate('support_and_feedback'),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Text(translate('settings.support_subtitle')),
-                    trailing: const Icon(Icons.help_outline),
-                    onTap: onSupportTap,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Card(
-                  elevation: 2.0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.0),
-                  ),
-                  child: ListTile(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
-                    title: Text(
-                      translate('feedback.title'),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Text(translate('settings.feedback_subtitle')),
-                    trailing: const Icon(Icons.feedback_outlined),
-                    onTap: onFeedbackTap,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: BlocBuilder<SettingsBloc, SettingsState>(
-                    builder: (BuildContext context, SettingsState state) {
-                      return Text(
-                        '${translate('app_version')}: ${state.appVersion}',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      );
-                    },
-                  ),
-                ),
-                const SizedBox(height: 24),
-                if (kDebugMode) ...<Widget>[
-                  Card(
-                    elevation: 2.0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
-                    child: BlocBuilder<SettingsBloc, SettingsState>(
-                      builder: (BuildContext context, SettingsState state) {
-                        return SwitchListTile(
-                          title: const Text('Force Night Mode (debug)'),
-                          subtitle: const Text(
-                            'Switch "night" and "day" without waiting',
+                        ),
+                        const SizedBox(height: 20),
+                        Card(
+                          elevation: 2.0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0),
                           ),
-                          value: state.debugForceNight,
-                          onChanged: (bool value) {
-                            context.read<SettingsBloc>().add(
-                              ToggleDebugForceNightEvent(value),
-                            );
-                          },
-                        );
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Card(
-                    elevation: 2.0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
-                    child: BlocBuilder<SettingsBloc, SettingsState>(
-                      builder: (BuildContext context, SettingsState state) {
-                        return SwitchListTile(
-                          title: const Text('Force OpenWeatherMap (debug)'),
-                          subtitle: const Text(
-                            'Use OpenWeatherMap as the weather provider '
-                            '(fallback)',
+                          child: BlocBuilder<SettingsBloc, SettingsState>(
+                            builder: (BuildContext ctx, SettingsState state) {
+                              return SwitchListTile(
+                                title: const Text(
+                                  'Force OpenWeatherMap (debug)',
+                                ),
+                                subtitle: const Text(
+                                  'Use OpenWeatherMap as the weather provider '
+                                  '(fallback)',
+                                ),
+                                value: state.debugWeatherProviderOpenWeatherMap,
+                                onChanged: (bool value) {
+                                  ctx.read<SettingsBloc>().add(
+                                    ToggleDebugWeatherProviderEvent(value),
+                                  );
+                                },
+                              );
+                            },
                           ),
-                          value: state.debugWeatherProviderOpenWeatherMap,
-                          onChanged: (bool value) {
-                            context.read<SettingsBloc>().add(
-                              ToggleDebugWeatherProviderEvent(value),
-                            );
-                          },
-                        );
-                      },
-                    ),
+                        ),
+                      ],
+                    ],
                   ),
-                ],
-              ],
-            ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
