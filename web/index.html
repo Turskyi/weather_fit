@@ -3,373 +3,502 @@
 
 <head>
 
-      <base href="$FLUTTER_BASE_HREF">
+    <base href="$FLUTTER_BASE_HREF">
 
-      <meta charset="UTF-8">
-      <meta content="width=device-width, initial-scale=1.0" name="viewport">
-      <meta content="index, follow, max-image-preview:large" name="robots">
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="index, follow, max-image-preview:large" name="robots">
 
-      <!-- Google tag (gtag.js) -->
-      <script async
+    <!-- Google tag (gtag.js) -->
+    <script async
             src="https://www.googletagmanager.com/gtag/js?id=G-NSHW9QP276"></script>
-      <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag() { dataLayer.push(arguments); }
-            gtag('js', new Date());
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
 
-            gtag('config', 'G-NSHW9QP276');
-      </script>
+        gtag('config', 'G-NSHW9QP276');
+    </script>
 
-      <link href="https://weather-fit.com/" rel="canonical">
-      <link href="https://weather-fit.com/" hreflang="x-default"
-            rel="alternate">
-      <link href="https://weather-fit.com/" hreflang="en" rel="alternate">
-      <link href="https://weather-fit.com/" hreflang="pl" rel="alternate">
-      <link href="https://weather-fit.com/" hreflang="uk" rel="alternate">
-      <meta content="weather outfit planner, what to wear weather, outfit recommendation weather, weather clothing advice, weather outfit app, WeatherFit"
-            name="keywords">
+    <link href="https://weather-fit.com/" rel="canonical">
+    <link href="https://weather-fit.com/" hreflang="x-default" rel="alternate">
+    <link href="https://weather-fit.com/" hreflang="en" rel="alternate">
+    <link href="https://uk.weather-fit.com/" hreflang="uk" rel="alternate">
+    <link href="https://pl.weather-fit.com/" hreflang="pl" rel="alternate">
+    <link href="https://nl.weather-fit.com/" hreflang="nl" rel="alternate">
+    <meta content="what to wear, що вдягти, що одягти, w co się ubrać, wat aan te trekken, weather outfit planner, outfit recommendation weather, weather clothing advice, WeatherFit, Weather Fit"
+          name="keywords">
 
-      <meta content="website" property="og:type">
-      <meta content="https://weather-fit.com/" property="og:url">
-      <meta content="WeatherFit" property="og:site_name">
-      <meta content="https://weather-fit.com/weather_fit-feature_graphic.png"
-            property="og:image">
-      <!-- Specify image dimensions of the feature graphic -->
-      <meta content="1024" property="og:image:width">
-      <meta content="500" property="og:image:height">
-      <!-- Image type of the feature graphic -->
-      <meta content="image/png" property="og:image:type">
-      <meta content="summary_large_image" name="twitter:card">
-      <meta content="WeatherFit – Outfit Recommendations Based on Weather"
-            property="og:title">
-      <meta content="Get outfit suggestions based on the weather or plan what to wear for future trips with the WeatherFit outfit planner."
-            property="og:description">
-      <meta content="WeatherFit" name="twitter:title">
-      <meta content="WeatherFit helps you decide what to wear based on the weather. Get outfit recommendations for today or plan outfits for upcoming trips with the outfit planner. 🌤️👕👖👞"
-            name="twitter:description">
-      <meta content="https://weather-fit.com/" name="twitter:url">
-      <meta content="https://weather-fit.com/weather_fit-feature_graphic.png"
-            name="twitter:image">
+    <meta content="website" property="og:type">
+    <meta content="https://weather-fit.com/" property="og:url">
+    <meta content="WeatherFit" property="og:site_name">
+    <meta content="en_US" property="og:locale">
+    <meta content="https://weather-fit.com/weather_fit-feature_graphic.png"
+          property="og:image">
+    <!-- Specify image dimensions of the feature graphic -->
+    <meta content="1024" property="og:image:width">
+    <meta content="500" property="og:image:height">
+    <!-- Image type of the feature graphic -->
+    <meta content="image/png" property="og:image:type">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="What to Wear? — WeatherFit: Weather-Based Outfit Planner"
+          property="og:title">
+    <meta content="What to wear today based on the weather? WeatherFit suggests outfit recommendations for any forecast and helps you plan what to wear for upcoming trips."
+          property="og:description">
+    <meta content="WeatherFit" name="twitter:title">
+    <meta content="What to wear today based on the weather? WeatherFit suggests outfit recommendations for any forecast and helps you plan what to wear for upcoming trips. 🌤️👕👖👞"
+          name="twitter:description">
+    <meta content="https://weather-fit.com/" name="twitter:url">
+    <meta content="https://weather-fit.com/weather_fit-feature_graphic.png"
+          name="twitter:image">
 
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-                        "@type": "SoftwareApplication",
-        "name": "WeatherFit",
-                        "alternateName": "Weather Fit",
-                        "operatingSystem": "Android, iOS, Web",
-        "applicationCategory": "WeatherApplication",
-        "description": "WeatherFit helps you decide what to wear based on the weather. Get outfit recommendations for today or plan outfits for upcoming trips with the outfit planner.",
-        "url": "https://weather-fit.com",
-        "image": "https://weather-fit.com/weather_fit-feature_graphic.png",
-                        "author": {
-                              "@type": "Person",
-                              "name": "Dmytro Turskyi"
-                        },
-                        "publisher": {
-                              "@type": "Organization",
-                              "name": "WeatherFit",
-                              "url": "https://weather-fit.com"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "sameAs": [
-          "https://play.google.com/store/apps/details?id=com.turskyi.weather_fit",
-          "https://apps.apple.com/ca/app/weatherfit/id6743688355"
-        ],
-        "downloadUrl": [
-          "https://play.google.com/store/apps/details?id=com.turskyi.weather_fit",
-                              "https://apps.apple.com/ca/app/weatherfit/id6743688355"
-                        ]
-      }
-      </script>
-      <script type="application/ld+json">
-                  {
-                        "@context": "https://schema.org",
-                        "@type": "WebSite",
-                        "name": "WeatherFit",
-                        "alternateName": "Weather Fit",
-                        "url": "https://weather-fit.com/",
-                        "description": "WeatherFit is a weather outfit planner that helps people decide what to wear based on the forecast.",
-                        "inLanguage": "en"
-                  }
-                  </script>
-      <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "WeatherFit",
-        "url": "https://weather-fit.com",
-        "logo": "https://weather-fit.com/weather_fit-feature_graphic.png",
-        "sameAs": [
-          "https://play.google.com/store/apps/details?id=com.turskyi.weather_fit",
-          "https://apps.apple.com/ca/app/weatherfit/id6743688355"
-        ]
-      }
-      </script>
+    <script id="json-ld-app" type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "WeatherFit",
+            "alternateName": [
+                "Weather Fit",
+                "що вдягти?",
+                "що одягти?",
+                "W co się ubrać?",
+                "Wat aan te trekken?",
+                "What to wear?"
+            ],
+            "operatingSystem": "Android, iOS, Web",
+            "applicationCategory": "WeatherApplication",
+            "description": "WeatherFit helps you decide what to wear based on the weather. Get outfit recommendations for today or plan outfits for upcoming trips with the outfit planner.",
+            "url": "https://weather-fit.com",
+            "image": "https://weather-fit.com/weather_fit-feature_graphic.png",
+            "author": {
+                "@type": "Person",
+                "name": "Dmytro Turskyi"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "WeatherFit",
+                "url": "https://weather-fit.com"
+            },
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "sameAs": [
+                "https://play.google.com/store/apps/details?id=com.turskyi.weather_fit",
+                "https://apps.apple.com/ca/app/weatherfit/id6743688355"
+            ],
+            "downloadUrl": [
+                "https://play.google.com/store/apps/details?id=com.turskyi.weather_fit",
+                "https://apps.apple.com/ca/app/weatherfit/id6743688355"
+            ]
+        }
+    </script>
+    <script id="json-ld-website" type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "WeatherFit",
+            "alternateName": "Weather Fit",
+            "url": "https://weather-fit.com/",
+            "description": "WeatherFit is a weather outfit planner that helps people decide what to wear based on the forecast.",
+            "inLanguage": "en"
+        }
+    </script>
+    <script id="json-ld-org" type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "WeatherFit",
+            "url": "https://weather-fit.com",
+            "logo": "https://weather-fit.com/weather_fit-feature_graphic.png",
+            "sameAs": [
+                "https://play.google.com/store/apps/details?id=com.turskyi.weather_fit",
+                "https://apps.apple.com/ca/app/weatherfit/id6743688355"
+            ]
+        }
+    </script>
 
-      <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-      <meta content="Dmytro Turskyi" name="author">
-      <meta content="WeatherFit suggests what to wear based on the weather and helps you plan outfits for future trips. Get simple clothing recommendations for any forecast."
-            name="description">
-      <meta content="#1565c0" name="theme-color">
-      <!-- iOS meta tags & icons -->
-      <meta content="yes" name="apple-mobile-web-app-capable">
-      <meta content="black" name="apple-mobile-web-app-status-bar-style">
-      <meta content="WeatherFit" name="apple-mobile-web-app-title">
-      <meta content="app-id=6743688355, app-argument=https://weather-fit.com/"
-            name="apple-itunes-app">
+    <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+    <meta content="Dmytro Turskyi" name="author">
+    <meta content="What to wear today based on the weather? WeatherFit suggests outfit recommendations for any forecast and helps you plan what to wear for upcoming trips."
+          name="description">
+    <meta content="#1565c0" name="theme-color">
+    <!-- iOS meta tags & icons -->
+    <meta content="yes" name="apple-mobile-web-app-capable">
+    <meta content="black" name="apple-mobile-web-app-status-bar-style">
+    <meta content="WeatherFit" name="apple-mobile-web-app-title">
+    <meta content="app-id=6743688355, app-argument=https://weather-fit.com/"
+          name="apple-itunes-app">
 
-      <link href="icons/Icon-192.webp" rel="apple-touch-icon">
+    <link href="icons/Icon-192.webp" rel="apple-touch-icon">
 
-      <!-- Favicon -->
-      <link href="favicon.jpeg" rel="icon" type="image/jpeg" />
+    <!-- Favicon -->
+    <link href="favicon.jpeg" rel="icon" type="image/jpeg"/>
 
-      <title>WeatherFit - What to Wear
-      </title>
-      <link href="manifest.json" rel="manifest">
+    <title>What to Wear? — WeatherFit: Weather-Based Outfit Planner</title>
+    <link href="manifest.json" rel="manifest">
 
-      <script>
-            const routeMetadata = {
-                  '/': {
-                        title: 'WeatherFit App – What to Wear Today & Outfit Planner for Weather',
-                        description:
-                              'WeatherFit suggests what to wear based on the weather and helps you plan outfits for future trips. Get simple clothing recommendations for any forecast.',
-                  },
-                  '/about': {
-                        title: 'About WeatherFit – Weather-Based Outfit Planner',
-                        description:
-                              'Learn what WeatherFit does across Android, iOS, and web, and how it helps you choose outfits based on weather conditions.',
-                  },
-                  '/support': {
-                        title: 'WeatherFit Support – Help, Feedback, and Contact',
-                        description:
-                              'Get WeatherFit support, find help, and contact the developer for feedback about the weather outfit planner app.',
-                  },
-                  '/privacy-policy': {
-                        title: 'WeatherFit Privacy Policy',
-                        description:
-                              'Read the WeatherFit privacy policy for Android, iOS, macOS, and web, including location and third-party service details.',
-                  },
-            };
+    <script>
+        (function () {
+              const domainLanguageMap = {
+                    'uk.weather-fit.com': 'uk',
+                    'pl.weather-fit.com': 'pl',
+                    'nl.weather-fit.com': 'nl',
+                    'weather-fit.com': 'en'
+              };
 
-            const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/';
-            const pageMetadata = routeMetadata[normalizedPath] || routeMetadata['/'];
-            const canonicalUrl = `https://weather-fit.com${normalizedPath === '/' ? '/' : normalizedPath}`;
+              const hostname = window.location.hostname;
+              let langCode = 'en';
+              if (hostname.startsWith('uk.') || hostname.includes('uk.weather-fit')) {
+                    langCode = 'uk';
+              } else if (hostname.startsWith('pl.') || hostname.includes('pl.weather-fit')) {
+                    langCode = 'pl';
+              } else if (hostname.startsWith('nl.') || hostname.includes('nl.weather-fit')) {
+                    langCode = 'nl';
+              }
 
-            document.title = pageMetadata.title;
+              const currentDomain = langCode === 'uk' ? 'https://uk.weather-fit.com'
+                    : langCode === 'pl' ? 'https://pl.weather-fit.com'
+                          : langCode === 'nl' ? 'https://nl.weather-fit.com'
+                                : 'https://weather-fit.com';
 
-            const descriptionMeta = document.querySelector('meta[name="description"]');
-            const ogTitleMeta = document.querySelector('meta[property="og:title"]');
-            const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
-            const ogUrlMeta = document.querySelector('meta[property="og:url"]');
-            const twitterTitleMeta = document.querySelector('meta[name="twitter:title"]');
-            const twitterDescriptionMeta = document.querySelector('meta[name="twitter:description"]');
-            const twitterUrlMeta = document.querySelector('meta[name="twitter:url"]');
-            const canonicalLink = document.querySelector('link[rel="canonical"]');
+              const localizedMetadata = {
+                    uk: {
+                          htmlLang: 'uk',
+                          siteName: 'WeatherFit – що вдягти?',
+                          ogLocale: 'uk_UA',
+                          routes: {
+                                '/': {
+                                      title: 'що вдягти? — WeatherFit: рекомендації одягу по погоді',
+                                      description: 'Що вдягти сьогодні або як одягнутися по погоді? WeatherFit підкаже, що одягти за прогнозом погоди в будь-якому місті. Рекомендації одягу та плани гардеробу.',
+                                      keywords: 'що вдягти, що одягти, як одягнутися по погоді, погода одяг, що вдягти сьогодні, WeatherFit',
+                                },
+                                '/about': {
+                                      title: 'Про WeatherFit – Погода та рекомендації одягу',
+                                      description: 'Дізнайтеся, як WeatherFit допомагає обрати, що вдягти за прогнозом погоди на Android, iOS та у веб.',
+                                      keywords: 'про weatherfit, як одягнутися по погоді, weatherfit про додаток',
+                                },
+                                '/support': {
+                                      title: 'Підтримка WeatherFit – Допомога та відгуки',
+                                      description: 'Отримайте підтримку WeatherFit, знайдіть відповіді на питання та зв’яжіться з розробником.',
+                                      keywords: 'підтримка weatherfit, відгуки weatherfit, допомога',
+                                },
+                                '/privacy-policy': {
+                                      title: 'Політика конфіденційності WeatherFit',
+                                      description: 'Ознайомтеся з політикою конфіденційності додатка WeatherFit для Android, iOS, macOS та веб.',
+                                      keywords: 'політика конфіденційності weatherfit',
+                                },
+                          }
+                    },
+                    pl: {
+                          htmlLang: 'pl',
+                          siteName: 'WeatherFit – W co się ubrać?',
+                          ogLocale: 'pl_PL',
+                          routes: {
+                                '/': {
+                                      title: 'W co się ubrać? — WeatherFit: rekomendacje ubrań do pogody',
+                                      description: 'W co się ubrać dzisiaj według prognozy pogody? WeatherFit podpowie, w co się ubrać na podstawie pogody w dowolnym mieście. Rekomendacje ubrań i planowanie stylizacji.',
+                                      keywords: 'w co się ubrać, jak się ubrać, co ubrać, co założyć, pogoda ubranie, w co się ubrać dzisiaj, WeatherFit',
+                                },
+                                '/about': {
+                                      title: 'O WeatherFit – Rekomendacje ubrań według pogody',
+                                      description: 'Dowiedz się, jak WeatherFit pomaga wybrać, w co się ubrać na podstawie prognozy pogody na Androidzie, iOS i w przeglądarce.',
+                                      keywords: 'o weatherfit, jak ubrać się do pogody, aplikacja weatherfit',
+                                },
+                                '/support': {
+                                      title: 'Wsparcie WeatherFit – Pomoc i kontakt',
+                                      description: 'Uzyskaj pomoc dotyczącą WeatherFit, znajdź odpowiedzi i skontaktuj się z deweloperem.',
+                                      keywords: 'wsparcie weatherfit, pomoc weatherfit, kontakt',
+                                },
+                                '/privacy-policy': {
+                                      title: 'Polityka prywatności WeatherFit',
+                                      description: 'Przeczytaj politykę prywatności aplikacji WeatherFit na Androida, iOS, macOS oraz WWW.',
+                                      keywords: 'polityka prywatności weatherfit',
+                                },
+                          }
+                    },
+                    nl: {
+                          htmlLang: 'nl',
+                          siteName: 'WeatherFit – Wat aan te trekken?',
+                          ogLocale: 'nl_NL',
+                          routes: {
+                                '/': {
+                                      title: 'Wat aan te trekken? — WeatherFit: kledingadvies voor het weer',
+                                      description: 'Wat aan te trekken vandaag op basis van het weer? WeatherFit geeft kledingadvies voor elke weersverwachting en helpt je je outfit te plannen in elke stad.',
+                                      keywords: 'wat aan te trekken, wat trek ik aan, wat te dragen, kledingadvies weer, outfit weer, WeatherFit',
+                                },
+                                '/about': {
+                                      title: 'Over WeatherFit – Kledingadvies op basis van het weer',
+                                      description: 'Ontdek hoe WeatherFit je helpt kiezen wat aan te trekken op basis van de weersverwachting op Android, iOS en web.',
+                                      keywords: 'over weatherfit, kledingadvies weer, weatherfit app',
+                                },
+                                '/support': {
+                                      title: 'WeatherFit Ondersteuning – Hulp en contact',
+                                      description: 'Krijg ondersteuning voor WeatherFit, vind antwoorden en neem contact op met de ontwikkelaar.',
+                                      keywords: 'ondersteuning weatherfit, hulp weatherfit, contact',
+                                },
+                                '/privacy-policy': {
+                                      title: 'WeatherFit Privacybeleid',
+                                      description: 'Lees het privacybeleid van WeatherFit voor Android, iOS, macOS en web.',
+                                      keywords: 'privacybeleid weatherfit',
+                                },
+                          }
+                    },
+                    en: {
+                          htmlLang: 'en',
+                          siteName: 'WeatherFit – What to Wear',
+                          ogLocale: 'en_US',
+                          routes: {
+                                '/': {
+                                      title: 'What to Wear? — WeatherFit: Weather-Based Outfit Planner',
+                                      description: 'What to wear today based on the weather? WeatherFit suggests outfit recommendations for any forecast and helps you plan what to wear for upcoming trips.',
+                                      keywords: 'what to wear, what to wear today, weather outfit planner, outfit recommendation weather, weather clothing advice, WeatherFit, Weather Fit',
+                                },
+                                '/about': {
+                                      title: 'About WeatherFit – Weather-Based Outfit Planner',
+                                      description: 'Learn what WeatherFit does across Android, iOS, and web, and how it helps you choose outfits based on weather conditions.',
+                                      keywords: 'about weatherfit, weather outfit planner, weatherfit app',
+                                },
+                                '/support': {
+                                      title: 'WeatherFit Support – Help, Feedback, and Contact',
+                                      description: 'Get WeatherFit support, find help, and contact the developer for feedback about the weather outfit planner app.',
+                                      keywords: 'weatherfit support, weatherfit feedback, contact weatherfit',
+                                },
+                                '/privacy-policy': {
+                                      title: 'WeatherFit Privacy Policy',
+                                      description: 'Read the WeatherFit privacy policy for Android, iOS, macOS, and web, including location and third-party service details.',
+                                      keywords: 'weatherfit privacy policy',
+                                },
+                          }
+                    }
+              };
 
-            if (descriptionMeta) {
-                  descriptionMeta.setAttribute('content', pageMetadata.description);
-            }
+              const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/';
+              const currentLangData = localizedMetadata[langCode] || localizedMetadata['en'];
+              const pageMetadata = currentLangData.routes[normalizedPath] || currentLangData.routes['/'];
+              const canonicalUrl = `${currentDomain}${normalizedPath === '/' ? '/' : normalizedPath}`;
 
-            if (ogTitleMeta) {
-                  ogTitleMeta.setAttribute('content', pageMetadata.title);
-            }
+              document.documentElement.setAttribute('lang', currentLangData.htmlLang);
+              document.title = pageMetadata.title;
 
-            if (ogDescriptionMeta) {
-                  ogDescriptionMeta.setAttribute('content', pageMetadata.description);
-            }
+              const descriptionMeta = document.querySelector('meta[name="description"]');
+              const keywordsMeta = document.querySelector('meta[name="keywords"]');
+              const ogTitleMeta = document.querySelector('meta[property="og:title"]');
+              const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
+              const ogUrlMeta = document.querySelector('meta[property="og:url"]');
+              const ogLocaleMeta = document.querySelector('meta[property="og:locale"]');
+              const twitterTitleMeta = document.querySelector('meta[name="twitter:title"]');
+              const twitterDescriptionMeta = document.querySelector('meta[name="twitter:description"]');
+              const twitterUrlMeta = document.querySelector('meta[name="twitter:url"]');
+              const canonicalLink = document.querySelector('link[rel="canonical"]');
 
-            if (ogUrlMeta) {
-                  ogUrlMeta.setAttribute('content', canonicalUrl);
-            }
+              if (descriptionMeta) descriptionMeta.setAttribute('content', pageMetadata.description);
+              if (keywordsMeta) keywordsMeta.setAttribute('content', pageMetadata.keywords);
+              if (ogTitleMeta) ogTitleMeta.setAttribute('content', pageMetadata.title);
+              if (ogDescriptionMeta) ogDescriptionMeta.setAttribute('content', pageMetadata.description);
+              if (ogUrlMeta) ogUrlMeta.setAttribute('content', canonicalUrl);
+              if (ogLocaleMeta) ogLocaleMeta.setAttribute('content', currentLangData.ogLocale);
+              if (twitterTitleMeta) twitterTitleMeta.setAttribute('content', pageMetadata.title);
+              if (twitterDescriptionMeta) twitterDescriptionMeta.setAttribute('content', pageMetadata.description);
+              if (twitterUrlMeta) twitterUrlMeta.setAttribute('content', canonicalUrl);
 
-            if (twitterTitleMeta) {
-                  twitterTitleMeta.setAttribute('content', pageMetadata.title);
-            }
+              if (canonicalLink) {
+                    canonicalLink.setAttribute('href', canonicalUrl);
+              }
 
-            if (twitterDescriptionMeta) {
-                  twitterDescriptionMeta.setAttribute('content', pageMetadata.description);
-            }
+              const hreflangDomainMap = {
+                    'x-default': 'https://weather-fit.com',
+                    'en': 'https://weather-fit.com',
+                    'uk': 'https://uk.weather-fit.com',
+                    'pl': 'https://pl.weather-fit.com',
+                    'nl': 'https://nl.weather-fit.com'
+              };
 
-            if (twitterUrlMeta) {
-                  twitterUrlMeta.setAttribute('content', canonicalUrl);
-            }
+              document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
+                    const hLang = link.getAttribute('hreflang');
+                    const targetDomain = hreflangDomainMap[hLang] || 'https://weather-fit.com';
+                    const targetUrl = `${targetDomain}${normalizedPath === '/' ? '/' : normalizedPath}`;
+                    link.setAttribute('href', targetUrl);
+              });
 
-            if (canonicalLink) {
-                  canonicalLink.setAttribute('href', canonicalUrl);
-            }
+              const jsonLdWebsite = document.getElementById('json-ld-website');
+              if (jsonLdWebsite) {
+                    jsonLdWebsite.textContent = JSON.stringify({
+                          "@context": "https://schema.org",
+                          "@type": "WebSite",
+                          "name": currentLangData.siteName,
+                          "alternateName": langCode === 'uk' ? 'що вдягти?' : langCode === 'pl' ? 'W co się ubrać?' : langCode === 'nl' ? 'Wat aan te trekken?' : 'What to wear?',
+                          "url": currentDomain + '/',
+                          "description": pageMetadata.description,
+                          "inLanguage": currentLangData.htmlLang
+                    });
+              }
+        })();
+    </script>
 
-            document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
-                  link.setAttribute('href', canonicalUrl);
-            });
-      </script>
+    <!-- This script adds the flutter initialization JS code -->
+    <!--suppress HtmlUnknownTarget -->
+    <script defer src="flutter.js"></script>
 
-      <!-- This script adds the flutter initialization JS code -->
-      <!--suppress HtmlUnknownTarget -->
-      <script defer src="flutter.js"></script>
+    <style>
+        html {
+              background-color: #1565c0;
+        }
 
-      <style>
-            html {
-                  background-color: #1565c0;
-            }
+        body {
+              margin: 0;
+              padding: 0;
+              background: linear-gradient(to bottom,
+                          #1565c0 0%,
+                          #1976d2 25%,
+                          #42a5f5 75%,
+                          #90caf9 100%) no-repeat fixed;
+        }
 
-            body {
-                  margin: 0;
-                  padding: 0;
-                  background: linear-gradient(to bottom,
-                              #1565c0 0%,
-                              #1976d2 25%,
-                              #42a5f5 75%,
-                              #90caf9 100%) no-repeat fixed;
-            }
+        flt-glass-pane,
+        flutter-view {
+              background-color: transparent !important;
+        }
 
-            flt-glass-pane,
-            flutter-view {
-                  background-color: transparent !important;
-            }
+        #splash {
+              position: fixed;
+              inset: 0;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              background: linear-gradient(to bottom,
+                          #1565c0 0%,
+                          #1976d2 25%,
+                          #42a5f5 75%,
+                          #90caf9 100%);
+              z-index: 9999;
+              transition: opacity 0.35s ease;
+        }
 
-            #splash {
-                  position: fixed;
-                  inset: 0;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  background: linear-gradient(to bottom,
-                              #1565c0 0%,
-                              #1976d2 25%,
-                              #42a5f5 75%,
-                              #90caf9 100%);
-                  z-index: 9999;
-                  transition: opacity 0.35s ease;
-            }
+        #splash-content {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              gap: 14px;
+        }
 
-            #splash-content {
-                  display: flex;
-                  flex-direction: column;
-                  align-items: center;
-                  gap: 14px;
-            }
+        #splash-title {
+              color: #ffffff;
+              font-size: clamp(2.5rem, 10vw, 5rem);
+              font-family: 'Montserrat', sans-serif;
+              font-weight: 700;
+              letter-spacing: 0.06em;
+              text-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
+              user-select: none;
+        }
 
-            #splash-title {
-                  color: #ffffff;
-                  font-size: clamp(2.5rem, 10vw, 5rem);
-                  font-family: 'Montserrat', sans-serif;
-                  font-weight: 700;
-                  letter-spacing: 0.06em;
-                  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.18);
-                  user-select: none;
-            }
+        #splash-loader {
+              display: flex;
+              gap: 8px;
+              font-size: clamp(1.25rem, 4.6vw, 2rem);
+        }
 
-            #splash-loader {
-                  display: flex;
-                  gap: 8px;
-                  font-size: clamp(1.25rem, 4.6vw, 2rem);
-            }
+        #splash-loader span {
+              opacity: 0.2;
+              animation: splash-loader 1.2s infinite ease-in-out;
+        }
 
-            #splash-loader span {
-                  opacity: 0.2;
-                  animation: splash-loader 1.2s infinite ease-in-out;
-            }
+        #splash-loader span:nth-child(2) {
+              animation-delay: 0.2s;
+        }
 
-            #splash-loader span:nth-child(2) {
-                  animation-delay: 0.2s;
-            }
+        #splash-loader span:nth-child(3) {
+              animation-delay: 0.4s;
+        }
 
-            #splash-loader span:nth-child(3) {
-                  animation-delay: 0.4s;
-            }
+        #splash-loader span:nth-child(4) {
+              animation-delay: 0.6s;
+        }
 
-            #splash-loader span:nth-child(4) {
-                  animation-delay: 0.6s;
-            }
+        @keyframes splash-loader {
 
-            @keyframes splash-loader {
+              0%,
+              100% {
+                    opacity: 0.2;
+                    transform: translateY(0);
+              }
 
-                  0%,
-                  100% {
-                        opacity: 0.2;
-                        transform: translateY(0);
-                  }
+              40% {
+                    opacity: 1;
+                    transform: translateY(-3px);
+              }
+        }
 
-                  40% {
-                        opacity: 1;
-                        transform: translateY(-3px);
-                  }
-            }
-
-            @media (prefers-reduced-motion: reduce) {
-                  #splash-loader span {
-                        animation: none;
-                        opacity: 0.9;
-                  }
-            }
-      </style>
+        @media (prefers-reduced-motion: reduce) {
+              #splash-loader span {
+                    animation: none;
+                    opacity: 0.9;
+              }
+        }
+    </style>
 </head>
 
 <body>
-      <div id="splash">
-            <div id="splash-content">
-                  <span id="splash-title">WeatherFit</span>
-                  <div aria-hidden="true" id="splash-loader">
-                        <span>🌤️</span>
-                        <span>👕</span>
-                        <span>👖</span>
-                        <span>👞</span>
-                  </div>
-            </div>
-      </div>
+<div id="splash">
+    <div id="splash-content">
+        <span id="splash-title">WeatherFit</span>
+        <div aria-hidden="true" id="splash-loader">
+            <span>🌤️</span>
+            <span>👕</span>
+            <span>👖</span>
+            <span>👞</span>
+        </div>
+    </div>
+</div>
 
-      <script>
-            (function () {
-                  const splash = document.getElementById('splash');
-                  const observer = new MutationObserver(function () {
-                        if (document.querySelector('flt-glass-pane, canvas')) {
-                              splash.style.opacity = '0';
-                              setTimeout(function () {
-                                    splash.remove();
-                              }, 350);
-                              observer.disconnect();
-                        }
-                  });
-                  observer.observe(document.body, {
-                        childList: true,
-                        subtree: true,
-                  });
-            })();
-      </script>
+<script>
+    (function () {
+          const splash = document.getElementById('splash');
+          const observer = new MutationObserver(function () {
+                if (document.querySelector('flt-glass-pane, canvas')) {
+                      splash.style.opacity = '0';
+                      setTimeout(function () {
+                            splash.remove();
+                      }, 350);
+                      observer.disconnect();
+                }
+          });
+          observer.observe(document.body, {
+                childList: true,
+                subtree: true,
+          });
+    })();
+</script>
 
-      <noscript>
-            <h1>WeatherFit – Outfit recommendations based on weather</h1>
-            <p>
-                  WeatherFit helps you decide what to wear based on the weather.
-                  Get outfit recommendations for today or plan what to wear for
-                  future trips with the outfit planner.
-            </p>
-      </noscript>
-      <div style="display:none">
-            <h2>Weather Outfit Planner</h2>
-            <p>
-                  WeatherFit is a weather outfit planner that helps you decide
-                  what to wear today
-                  and plan outfits for future weather conditions. Enter any city
-                  to see clothing
-                  recommendations based on temperature and forecast.
-            </p>
-            <p>
-                  The app provides:
-            </p>
-            <ul>
-                  <li>Weather-based outfit recommendations</li>
-                  <li>Clothing suggestions for rain, cold, and heat</li>
-                  <li>Future outfit planning for trips</li>
-            </ul>
-      </div>
-      <!--suppress HtmlUnknownTarget -->
-      <script async src="flutter_bootstrap.js"></script>
+<noscript>
+    <h1>WeatherFit – Outfit recommendations based on weather</h1>
+    <p>
+        WeatherFit helps you decide what to wear based on the weather.
+        Get outfit recommendations for today or plan what to wear for
+        future trips with the outfit planner.
+    </p>
+</noscript>
+<div style="display:none">
+    <h2>Weather Outfit Planner</h2>
+    <p>
+        WeatherFit is a weather outfit planner that helps you decide
+        what to wear today
+        and plan outfits for future weather conditions. Enter any city
+        to see clothing
+        recommendations based on temperature and forecast.
+    </p>
+    <p>
+        The app provides:
+    </p>
+    <ul>
+        <li>Weather-based outfit recommendations</li>
+        <li>Clothing suggestions for rain, cold, and heat</li>
+        <li>Future outfit planning for trips</li>
+    </ul>
+</div>
+<!--suppress HtmlUnknownTarget -->
+<script async src="flutter_bootstrap.js"></script>
 </body>
 
 </html>

@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://weather-fit.com/sitemap.xml
+Sitemap: https://uk.weather-fit.com/sitemap.xml
+Sitemap: https://pl.weather-fit.com/sitemap.xml
+Sitemap: https://nl.weather-fit.com/sitemap.xml
